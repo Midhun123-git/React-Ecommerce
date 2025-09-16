@@ -4,7 +4,6 @@ export function HomePage() {
   return (
     <>
             <title>E-commerce project</title>
-
                     <Header/>
 
                 <div className="home-page">
