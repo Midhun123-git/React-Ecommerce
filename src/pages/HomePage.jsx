@@ -25,7 +25,7 @@ export function HomePage({cart}) {
                     <div className="products-grid">
                      {products.map((product)=>{
                         return (
-                            <div key={products.id} className="product-container">
+                            <div key={product.id} className="product-container">
                         <div className="product-image-container">
                         <img className="product-image"
                             src={product.image} />
