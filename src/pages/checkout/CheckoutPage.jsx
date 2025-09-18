@@ -11,20 +11,18 @@ export function CheckoutPage({ cart }) {
 
   // Fetch payment summary
   useEffect(() => {
-    axios.get('/api/payment-summary')
-    .then((response) => {
+    const fetchCheckoutData=async()=>{
+     let response =await axios.get('/api/payment-summary')
       setPayementSummary(response.data);
-    });
+      response =await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
+      setDeliveryOptions(response.data);
+    }
+    fetchCheckoutData()
+
   }, []);
 
   // Fetch delivery options
-  useEffect(() => {
-    axios
-      .get('/api/delivery-options?expand=estimatedDeliveryTime')
-      .then((response) => {
-        setDeliveryOptions(response.data);
-      });
-  }, []);
+  
 
   return (
     <>
