@@ -3,7 +3,7 @@ import { formatMoney } from "../../utils/Money";
 import { DeliveryOption } from "./deliveryoptions";
 
 
-export function OrderSummary({cart,deliveryOptions}) {
+export function OrderSummary({cart,deliveryOptions,loadCart}) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -45,7 +45,7 @@ export function OrderSummary({cart,deliveryOptions}) {
                   </div>
                 </div>
 
-                <DeliveryOption cartItem={cartItem}  deliveryOptions={deliveryOptions}/>
+                <DeliveryOption cartItem={cartItem}  deliveryOptions={deliveryOptions} loadCart={loadCart}/>
                 
               </div>
             </div>
