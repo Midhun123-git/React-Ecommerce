@@ -4,6 +4,7 @@ import axios from 'axios'
 
 export function Product({product,loadCart}) {
     const [quantity,setQuantity]=useState(1);
+
     const [showAddedMessage,setShowAddedMessage]=useState(false);
     const addtocart=async () => {
         await axios.post("/api/cart-items", {
@@ -11,6 +12,7 @@ export function Product({product,loadCart}) {
           quantity
         });
         await loadCart();
+        
           setShowAddedMessage(true)
           setTimeout(()=>{
               setShowAddedMessage(false)

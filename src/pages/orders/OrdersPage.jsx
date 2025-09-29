@@ -49,7 +49,8 @@ export function OrdersPage({ cart,loadCart }) {
 
                 <div className="order-details-grid">
                   {order.products.map((orderProduct) => {
-                    const addtocart=async ()=>{
+                   
+                   const addtocart=async ()=>{
                         await axios.post('/api/cart-items',{
                           productId:orderProduct.product.id,
                           quantity:1
