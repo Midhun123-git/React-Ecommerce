@@ -34,6 +34,20 @@ setQuantity(event.target.value)
 };
 
 
+const handleQuantitykeyDown=(event)=>{
+const keypressed=event.key;
+if(keypressed === 'Enter')
+{
+    UpdateQuantity()
+}
+else if(keypressed === 'Escape')
+{
+    setQuantity(cartItem.quantity);
+    setIsUpdatingQuantity(false);
+}
+}
+
+
     return (
         <>
         
@@ -49,6 +63,7 @@ setQuantity(event.target.value)
       Quantity:{
             isUpdateQuantity ?<input type="text" className="quantity-textbox"
             value={quantity} onChange={UpdateQuantityInput}
+            onKeyDown={handleQuantitykeyDown}
             />
             :
             <span className="quantity-label"> {cartItem.quantity} </span>
