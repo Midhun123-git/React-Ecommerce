@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import "./OrdersPage.css";
 import { useState, useEffect, Fragment } from "react";
 
-export function OrdersPage({ cart }) {
+export function OrdersPage({ cart,loadCart }) {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
     const fetchOrderData=async()=>{
@@ -49,6 +49,13 @@ export function OrdersPage({ cart }) {
 
                 <div className="order-details-grid">
                   {order.products.map((orderProduct) => {
+                    const addtocart=async ()=>{
+                        await axios.post('/api/cart-items',{
+                          productId:orderProduct.product.id,
+                          quantity:1
+                        })
+                        await loadCart();
+                    }
                     return (
                       <Fragment key={orderProduct.product.id}>
                         <div className="product-image-container">
@@ -64,7 +71,9 @@ export function OrdersPage({ cart }) {
                             estimatedDeliveryTimeMs).format('MMMM D')}
                           </div>
                           <div className="product-quantity">Quantity: {orderProduct.quantity}</div>
-                          <button className="buy-again-button button-primary">
+                          <button className="buy-again-button button-primary"
+                          onClick={addtocart}
+                          >
                             <img
                               className="buy-again-icon"
                               src="images/icons/buy-again.png"
