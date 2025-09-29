@@ -2,8 +2,25 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/Money";
 import { DeliveryOption } from "./deliveryoptions";
 import axios from "axios";
+import { useState } from "react";
+
 
 export function OrderSummary({cart,deliveryOptions,loadCart}) {
+ 
+ const [isUpdatingQuantity,setIsUpdatingQuantity]=useState()
+
+ const UpdateQuantity=()=>
+{
+  if(isUpdatingQuantity)
+  {
+    setIsUpdatingQuantity(false)
+  }
+  else
+  {
+    setIsUpdatingQuantity(true)
+  }
+}
+
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -36,12 +53,17 @@ export function OrderSummary({cart,deliveryOptions,loadCart}) {
                   </div>
                   <div className="product-quantity">
                     <span>
-                      Quantity:{" "}
-                      <span className="quantity-label">
+                      Quantity:{
+                      isUpdatingQuantity  
+                         ?  <input type="text" className="quantity-textbox"/>
+                     : <span className="quantity-label" >
                         {cartItem.quantity}
                       </span>
+                      }
                     </span>
-                    <span className="update-quantity-link link-primary">
+                    <span className="update-quantity-link link-primary"
+                    onClick={UpdateQuantity}
+                    >
                       Update
                     </span>
                     <span className="delete-quantity-link link-primary"
