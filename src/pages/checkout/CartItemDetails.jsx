@@ -1,13 +1,39 @@
 import axios from "axios"
 import { formatMoney } from "../../utils/Money"
+import { useState } from "react"
 
 export function CartItemDetails({cartItem,loadCart})
 {
+
+    const [isUpdateQuantity,setIsUpdatingQuantity]=useState(false)
+    const [quantity,setQuantity]=useState();
 
     const deleteCartItem=async()=>{
         await axios.delete(`/api/cart-items/${cartItem.productId}`)
         await loadCart();
      }
+
+const UpdateQuantity=async()=>{
+    if(isUpdateQuantity)
+    {
+     await axios.put(`/api/cart-items/${cartItem.productId}`,{
+        quantity:Number(quantity)
+     })
+     await loadCart();
+
+        setIsUpdatingQuantity(false)
+    }
+    else
+    {
+        setIsUpdatingQuantity(true)
+    }
+}
+
+const UpdateQuantityInput=(event)=>{
+setQuantity(event.target.value)
+};
+
+
     return (
         <>
         
@@ -20,15 +46,19 @@ export function CartItemDetails({cartItem,loadCart})
   </div>
   <div className="product-quantity">
     <span>
-      Quantity:{}
+      Quantity:{
+            isUpdateQuantity ?<input type="text" className="quantity-textbox"
+            value={quantity} onChange={UpdateQuantityInput}
+            />
+            :
+            <span className="quantity-label"> {cartItem.quantity} </span>
+      }
       
-      <span className="quantity-label" >
-        {cartItem.quantity}
-      </span>
+      
       
     </span>
     <span className="update-quantity-link link-primary"
-    
+    onClick={UpdateQuantity}
     >
       Update
     </span>
