@@ -53,6 +53,7 @@ export function Product({product,loadCart}) {
         <select
           value={quantity}
           onChange={selectquantity}
+          data-testid="product-quantity-selecter"
         >
           <option value="1">1</option>
           <option value="2">2</option>

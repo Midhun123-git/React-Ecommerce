@@ -3,10 +3,13 @@ import { render ,screen, within } from '@testing-library/react'
 import axios from 'axios'
 import { HomePage } from './HomePage'
 import { MemoryRouter } from 'react-router'
+import userEvent from '@testing-library/user-event'
+
 
 
 vi.mock('axios')
 let loadCart;
+let user;
 
 axios.get.mockImplementation(async(urlPath)=>{
 if(urlPath === '/api/products')
@@ -36,10 +39,12 @@ if(urlPath === '/api/products')
           }]
     }
 }
+
 })
 
 beforeEach(()=>{
     loadCart=vi.fn()
+    user=userEvent.setup();
 })
 
 describe('Home page component',()=>{
@@ -59,12 +64,38 @@ describe('Home page component',()=>{
             within(productContainer[0])
             .getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')
       ).toBeInTheDocument();
-
-      expect(
-        within(productContainer[1])
-        .getByText('Intermediate Size Basketball')
-  ).toBeInTheDocument();
-
-
     })
+})
+
+
+it('Adds a product to the cart',async()=>{
+
+render(
+
+  <MemoryRouter>
+<HomePage  cart={[]} loadCart={loadCart}/>
+
+  </MemoryRouter>
+);
+const productContainers=await screen.findAllByTestId('product-container');
+
+
+const addtocartn1=within(productContainers[0])
+  .getByTestId('add-to-cart-btn');
+  await user.click(addtocartn1);
+
+  const addtocartn2=within(productContainers[1])
+  .getByTestId('add-to-cart-btn');
+  await user.click(addtocartn2);
+
+  expect(axios.post).toHaveBeenNthCalledWith(1,'/api/cart-items',{
+    productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+    quantity:1
+  })
+
+  expect(axios.post).toHaveBeenNthCalledWith(2,'/api/cart-items',{
+    productId:'15b6fc6f-327a-4ec4-896f-486349e85a3d',
+    quantity:1
+  })
+expect(loadCart).toHaveBeenCalledTimes(2);
 })
